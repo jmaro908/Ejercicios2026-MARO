@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+#define TAM 5
+
+int main(void) {
+    int vector[TAM];
+    int i, pos, modificar;
+
+    for (i = 0; i < TAM; i++) {
+        if (scanf("%d", &vector[i]) != 1) return 1;
+    }
+
+    while (scanf("%d", &pos) == 1 && pos != 0) {
+        if (pos < 1 || pos > TAM) continue;
+
+        printf("%d\n", vector[pos - 1]);
+
+        if (scanf("%d", &modificar) != 1) return 1;
+        if (modificar == 1) {
+            if (scanf("%d", &vector[pos - 1]) != 1) return 1;
+        }
+
+        for (i = 0; i < TAM; i++) {
+            printf("%d\n", vector[i]);
+        }
+    }
+
+    return 0;
+}
