@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+#define MAX 100
+
+int main(void) {
+    int vector[MAX];
+    int n, i, pos;
+    char opcion;
+
+    printf("Cuantos elementos (1-%d)? ", MAX);
+    if (scanf("%d", &n) != 1 || n < 1 || n > MAX) {
+        printf("Cantidad no valida.\n");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("Dato %d: ", i + 1);
+        if (scanf("%d", &vector[i]) != 1) return 1;
+    }
+
+    printf("Modificar algun dato? (s/n): ");
+    scanf(" %c", &opcion);
+
+    while (opcion == 's' || opcion == 'S') {
+        printf("Posicion a modificar (1-%d): ", n);
+        if (scanf("%d", &pos) != 1) return 1;
+
+        if (pos >= 1 && pos <= n) {
+            printf("Nuevo valor: ");
+            if (scanf("%d", &vector[pos - 1]) != 1) return 1;
+        } else {
+            printf("Posicion no valida.\n");
+        }
+
+        printf("Modificar otro? (s/n): ");
+        scanf(" %c", &opcion);
+    }
+
+    printf("\nDatos del vector:\n");
+    for (i = 0; i < n; i++) {
+        printf("Posicion %d: %d\n", i + 1, vector[i]);
+    }
+
+    return 0;
+}
