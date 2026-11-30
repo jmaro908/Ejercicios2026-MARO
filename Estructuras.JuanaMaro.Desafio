@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+typedef struct {
+    int edad;
+    char iniciales[10];
+    char sangre[5];
+    float altura;
+} Paciente;
+
+int main(void) {
+    Paciente p;
+    int opcion;
+
+    if (scanf("%d", &p.edad) != 1) return 1;
+    if (scanf("%9s", p.iniciales) != 1) return 1;
+    if (scanf("%4s", p.sangre) != 1) return 1;
+    if (scanf("%f", &p.altura) != 1) return 1;
+
+    // 1 edad, 2 iniciales, 3 sangre, 4 altura, 0 salir
+    while (scanf("%d", &opcion) == 1 && opcion != 0) {
+        switch (opcion) {
+            case 1:
+                printf("%d\n", p.edad);
+                break;
+            case 2:
+                printf("%s\n", p.iniciales);
+                break;
+            case 3:
+                printf("%s\n", p.sangre);
+                break;
+            case 4:
+                printf("%.2f\n", p.altura);
+                break;
+        }
+    }
+
+    return 0;
+}
