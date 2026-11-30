@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+int main(void) {
+    int matriz[3][2][2];
+    int i, j, k;
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 2; j++) {
+            for (k = 0; k < 2; k++) {
+                if (scanf("%d", &matriz[i][j][k]) != 1) return 1;
+            }
+        }
+    }
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 2; j++) {
+            for (k = 0; k < 2; k++) {
+                printf("%d\t", matriz[i][j][k]);
+            }
+            printf("\n");
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
