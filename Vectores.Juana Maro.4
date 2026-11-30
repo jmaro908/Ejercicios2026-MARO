@@ -1,0 +1,42 @@
+#include <stdio.h>
+
+#define MAX 100
+
+void comparar(int a[], int b[], int n) {
+    int i, mayorA = a[0], mayorB = b[0];
+
+    for (i = 1; i < n; i++) {
+        if (a[i] > mayorA) mayorA = a[i];
+        if (b[i] > mayorB) mayorB = b[i];
+    }
+
+    if (mayorA > mayorB) {
+        printf("El mayor valor es %d, del vector 1\n", mayorA);
+    } else if (mayorB > mayorA) {
+        printf("El mayor valor es %d, del vector 2\n", mayorB);
+    } else {
+        printf("El mayor valor es %d, esta en ambos vectores\n", mayorA);
+    }
+}
+
+int main(void) {
+    int v1[MAX], v2[MAX];
+    int n, i;
+
+    printf("Cuantos elementos tiene cada vector (1-%d)? ", MAX);
+    if (scanf("%d", &n) != 1 || n < 1 || n > MAX) return 1;
+
+    for (i = 0; i < n; i++) {
+        printf("Vector 1, dato %d: ", i + 1);
+        if (scanf("%d", &v1[i]) != 1) return 1;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("Vector 2, dato %d: ", i + 1);
+        if (scanf("%d", &v2[i]) != 1) return 1;
+    }
+
+    comparar(v1, v2, n);
+
+    return 0;
+}
