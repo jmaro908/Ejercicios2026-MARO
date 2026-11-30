@@ -1,1 +1,56 @@
+#include <stdio.h>
+
+#define FILAS 4
+#define COLS 3
+
+void completar(int m[FILAS][COLS]) {
+    int i;
+
+    for (i = 0; i < FILAS; i++) {
+        m[i][0] = i / 2;
+        m[i][1] = i % 2;
+        do {
+            if (scanf("%d", &m[i][2]) != 1) {
+                m[i][2] = 0;
+                return;
+            }
+        } while (m[i][2] != 0 && m[i][2] != 1);
+    }
+}
+
+void imprimir(int m[FILAS][COLS]) {
+    int i, j;
+
+    printf("+---+---+---+\n");
+    for (i = 0; i < FILAS; i++) {
+        for (j = 0; j < COLS; j++) {
+            printf("| %d ", m[i][j]);
+        }
+        printf("|\n+---+---+---+\n");
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int matrizAnd[FILAS][COLS] = {0};
+    int matrizOr[FILAS][COLS] = {0};
+    int matrizXor[FILAS][COLS] = {0};
+    int matrizNand[FILAS][COLS] = {
+        {0, 0, 1},
+        {0, 1, 1},
+        {1, 0, 1},
+        {1, 1, 0}
+    };
+
+    completar(matrizAnd);
+    completar(matrizOr);
+    completar(matrizXor);
+
+    imprimir(matrizAnd);
+    imprimir(matrizOr);
+    imprimir(matrizXor);
+    imprimir(matrizNand);
+
+    return 0;
+}
 
