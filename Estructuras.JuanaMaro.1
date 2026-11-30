@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Alumno {
+    char nombre[50];
+    int edad;
+    int anio;
+};
+
+void imprimir(struct Alumno a) {
+    printf("%s\n%d\n%d\n", a.nombre, a.edad, a.anio);
+}
+
+int main(void) {
+    struct Alumno alumno = {"Juan Perez", 16, 4};
+
+    imprimir(alumno);
+
+    if (fgets(alumno.nombre, sizeof(alumno.nombre), stdin) == NULL) return 1;
+    alumno.nombre[strcspn(alumno.nombre, "\n")] = '\0';
+
+    if (scanf("%d", &alumno.edad) != 1) return 1;
+    if (scanf("%d", &alumno.anio) != 1) return 1;
+
+    imprimir(alumno);
+
+    return 0;
+}
